@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+
+# Secrets & environment
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env.local.example
+
+# Local databases, uploads & model weights
+*.db
+*.sqlite3
+uploads/
+backend/uploads/
+*.pt
+*.onnx
+runs/
+
+# Caches & logs
+.pytest_cache/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,33 @@
+from app.models.entities import (
+    AIDetectionResult,
+    AdministrativeAction,
+    CivicIssue,
+    ComplaintStatus,
+    IssueCategory,
+    IssueStatusHistory,
+    Notification,
+    Permission,
+    Role,
+    RolePermission,
+    SeverityLevel,
+    UploadedImage,
+    User,
+    VerificationStatus,
+)
+
+__all__ = [
+    "Role",
+    "Permission",
+    "RolePermission",
+    "User",
+    "IssueCategory",
+    "CivicIssue",
+    "UploadedImage",
+    "AIDetectionResult",
+    "IssueStatusHistory",
+    "Notification",
+    "AdministrativeAction",
+    "ComplaintStatus",
+    "VerificationStatus",
+    "SeverityLevel",
+]
