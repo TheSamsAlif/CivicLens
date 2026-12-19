@@ -15,9 +15,9 @@ class GUID(TypeDecorator):
     cache_ok = True
 
     def load_dialect_impl(self, dialect):
-        if dialect.name == "postgresql":
+        if dialect is not None and dialect.name == "postgresql":
             return dialect.type_descriptor(PGUUID(as_uuid=True))
-        return dialect.type_descriptor(String(36))
+        return dialect.type_descriptor(String(36)) if dialect is not None else String(36)
 
     def process_bind_param(self, value: Any, dialect):
         if value is None:
@@ -39,9 +39,9 @@ class PortableJSON(TypeDecorator):
     cache_ok = True
 
     def load_dialect_impl(self, dialect):
-        if dialect.name == "postgresql":
+        if dialect is not None and dialect.name == "postgresql":
             return dialect.type_descriptor(JSONB)
-        return dialect.type_descriptor(Text)
+        return dialect.type_descriptor(Text) if dialect is not None else Text()
 
     def process_bind_param(self, value: Any, dialect):
         if value is None:
@@ -67,11 +67,11 @@ class GeoPoint4326(TypeDecorator):
     cache_ok = True
 
     def load_dialect_impl(self, dialect):
-        if dialect.name == "postgresql":
+        if dialect is not None and dialect.name == "postgresql":
             return dialect.type_descriptor(
                 Geometry(geometry_type="POINT", srid=4326, spatial_index=False)
             )
-        return dialect.type_descriptor(Text)
+        return dialect.type_descriptor(Text) if dialect is not None else Text()
 
     def process_bind_param(self, value: Optional[str], dialect):
         if value is None:
