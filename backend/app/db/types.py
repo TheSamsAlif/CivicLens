@@ -37,6 +37,7 @@ class PortableJSON(TypeDecorator):
 
     impl = Text
     cache_ok = True
+    spatial_index = False
 
     def load_dialect_impl(self, dialect):
         if dialect is not None and dialect.name == "postgresql":
@@ -65,6 +66,7 @@ class GeoPoint4326(TypeDecorator):
 
     impl = Text
     cache_ok = True
+    spatial_index = False
 
     def load_dialect_impl(self, dialect):
         if dialect is not None and dialect.name == "postgresql":
